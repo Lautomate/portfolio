@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Marketplace Ops, an AI-assisted Power BI report by Lau.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/project.css">
+    <link rel="icon" href="../src/logo-icon.ico" type="image/x-icon">
+    <title>Marketplace Ops | Lautomate</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme');
+            document.documentElement.setAttribute('data-theme', saved || 'dark');
+        })();
+    </script>
+</head>
+<body>
+
+    <header class="project_nav">
+        <a class="back_link" href="../index.html">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            Back to portfolio
+        </a>
+        <button class="theme_toggle" id="theme_toggle" aria-label="Toggle light and dark mode">
+            <svg class="moon_icon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+            <svg class="sun_icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+    </header>
+
+    <main class="project_wrapper">
+        <div class="project_media_wrap">
+            <div class="project_media">
+                <span class="data_badge">Public data, real pipeline</span>
+
+                <div class="media_stage">
+                    <div class="media_item active" data-type="report">
+                        <iframe src="https://app.powerbi.com/view?r=eyJrIjoiZDk4NDA3MzktZDU1My00YWM0LTg5ZTktMzNkMDgzOTQzMjA0IiwidCI6IjBjYjc0NWI5LTE2OWYtNDgwOC05YjQxLTgzNDY5MmJmNTc2NSIsImMiOjEwfQ%3D%3D" title="Marketplace Ops live Power BI report" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="media_item" data-type="screenshot">
+                        <img src="../src/projects/marketplace_ops/01-executive-summary.png" alt="The executive summary page: revenue, orders, on-time delivery, review score and overdue orders, three risk indicators, a monthly late-delivery trend and regions ranked worst first">
+                    </div>
+                    <div class="media_item" data-type="screenshot">
+                        <img src="../src/projects/marketplace_ops/02-delivery-impact.png" alt="Share of 1 to 2 star reviews by how early or late the order arrived: flat while on time, then a sharp jump once orders are late">
+                    </div>
+                    <div class="media_item" data-type="screenshot">
+                        <img src="../src/projects/marketplace_ops/03-seller-risk.png" alt="Sellers plotted by late handovers and bad reviews, split into four groups, with a ranked call list of the sellers to contact first">
+                    </div>
+                    <div class="media_item" data-type="screenshot">
+                        <img src="../src/projects/marketplace_ops/04-rls-view.png" alt="The report as the North regional manager sees it: only North and Northeast data">
+                    </div>
+                    <div class="media_item" data-type="screenshot">
+                        <img src="../src/projects/marketplace_ops/05-data-model.png" alt="The data model in Power BI: two fact tables for orders and order items, linked to date, region, customer, product and seller tables">
+                    </div>
+                </div>
+            </div>
+
+            <div class="media_tabs">
+                <button class="media_tab active" data-index="0">Live Report</button>
+                <button class="media_tab" data-index="1">Executive Summary</button>
+                <button class="media_tab" data-index="2">Delivery Impact</button>
+                <button class="media_tab" data-index="3">Seller Risk</button>
+                <button class="media_tab" data-index="4">RLS View</button>
+                <button class="media_tab" data-index="5">Data Model</button>
+            </div>
+        </div>
+
+        <div class="project_content">
+            <h1>Marketplace Ops</h1>
+
+            <div class="grouping">
+                <span class="group_title">Business Problem</span>
+                <p class="description">
+                    An online marketplace in Brazil sells products from thousands of independent sellers. Its
+                    operations team needs one answer every week: are deliveries and sellers hurting customers,
+                    where, and who do we fix first? The data exists, but it's spread across nine tables, and nobody
+                    can see the whole picture at once.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">What It Shows</span>
+                <ul class="feature_list">
+                    <li><strong>Executive summary: is everything OK, and where is it not?</strong> Overall, 7% of deliveries arrive late, which is within target. But the Northeast runs at 14%, twice the average, and 1,545 orders are already past their promised date.</li>
+                    <li><strong>Delivery and customer impact: do late deliveries hurt customers?</strong> Badly. When an order arrives more than 3 days late, 76% of customers leave a 1 or 2 star review, compared with 9% when it arrives on time. Late orders are only 7% of deliveries but cause 29% of bad reviews.</li>
+                    <li><strong>Seller risk: which sellers should we call first?</strong> 146 sellers receive a third of all bad reviews. The page splits them into two groups: 60 who hand orders to the courier late, and 86 who ship on time but still get bad reviews, which points to the product itself.</li>
+                </ul>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">How It's Built</span>
+                <p class="description">
+                    The raw data, about 100,000 orders from 2017 to 2018, is loaded into a database exactly as it
+                    came. SQL then cleans it and organizes it into a small set of tables built for reporting. Power BI
+                    reads those tables and calculates every number on the page. To make it behave like a live
+                    business, an automation moves the report's date forward one day every morning, so each refresh
+                    shows a new day. Every number was checked against a separate SQL calculation before it went on a
+                    page.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Key Decisions</span>
+                <ul class="feature_list">
+                    <li><strong>Don't trust the latest month.</strong> June 2018 shows only 0.2% late deliveries. That looks great, but only the fast orders have arrived so far. So the report also counts orders that are already past their promised date and still on the way.</li>
+                    <li><strong>Rank sellers fairly.</strong> The obvious ranking, revenue at risk, mostly lists the biggest sellers, simply because they sell more. Instead, each seller is compared with what an average seller of the same size would get, and the ones with far more bad reviews than expected go to the top.</li>
+                    <li><strong>Promise later, deliver earlier.</strong> 76% of delivered orders arrive more than a week before their promised date. That cushion protects reviews, because once an order is late, reviews collapse. Shortening the promise to look faster would hurt more than it helps.</li>
+                </ul>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Row-Level Security</span>
+                <p class="description">
+                    Each regional manager sees only their own region; the Head of Operations sees everything. It
+                    works with a single access role and a short list of who can see which region, so adding a new
+                    manager means adding one line to the list, not changing the report. The RLS View tab shows the
+                    report exactly as the North manager sees it.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">AI's Role</span>
+                <p class="description">
+                    This is an AI-assisted build, and my first Power BI project where AI did most of the building.
+                    Claude drafted the database code, the report calculations and the daily automation, and proposed
+                    two or three layouts for each page. Claude Code then built the pages inside the Power BI project
+                    files.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Human's Role</span>
+                <p class="description">
+                    I chose the business scenario, the data and the question each page answers, picked every layout,
+                    and made the calls behind the numbers, such as how to rank sellers fairly. I set up the regional
+                    access myself, checked every page against the SQL checks, which caught real errors (one
+                    calculation showed 12.4% late instead of 7.1%), and finished each page by hand in Power BI.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Result</span>
+                <p class="description">
+                    A live, public version of the report you can click through above, and the full project on
+                    GitHub: three pages, 70 calculations, regional access for each manager, and a daily automation
+                    that keeps the data moving.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Limitation</span>
+                <ul class="feature_list">
+                    <li>The public version is a snapshot as of 30 June 2018. The daily refresh runs on my own machine, not online.</li>
+                    <li>The OK, Watch and Breach thresholds are business assumptions, not facts from the data.</li>
+                    <li>The data covers one Brazilian marketplace from 2017 to 2018.</li>
+                    <li>Late deliveries and bad reviews clearly go together, but the report shows a strong link, not proof of cause.</li>
+                    <li>Sellers explain only about a quarter of late deliveries. The rest happens in transit, which this data can't break down further.</li>
+                </ul>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Tools</span>
+                <ul class="tech_list">
+                    <li>PostgreSQL 17</li>
+                    <li>SQL</li>
+                    <li>Python (data loader)</li>
+                    <li>Power BI Desktop (DAX, project files)</li>
+                    <li>n8n (self-hosted, Docker)</li>
+                    <li>Claude and Claude Code</li>
+                </ul>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Source Code</span>
+                <p class="description">
+                    The database code, the data checks, the automation workflows and the full Power BI project, with
+                    regional access, are on GitHub.
+                </p>
+                <a class="repo_link" href="https://github.com/Lautomate/marketplace-ops-dashboard" target="_blank" rel="noopener">
+                    View on GitHub
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../scripts/script.js" defer></script>
+</body>
+</html>
