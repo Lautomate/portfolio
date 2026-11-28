@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How Lau builds with AI: context files, a brief for every build, small pieces, a review checklist and test sets that measure the AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/project.css">
+    <link rel="icon" href="../src/logo-icon.ico" type="image/x-icon">
+    <title>How I Build With AI | Lautomate</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme');
+            document.documentElement.setAttribute('data-theme', saved || 'dark');
+        })();
+    </script>
+</head>
+<body>
+
+    <header class="project_nav">
+        <a class="back_link" href="../index.html#section_method">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            Back to portfolio
+        </a>
+        <button class="theme_toggle" id="theme_toggle" aria-label="Toggle light and dark mode">
+            <svg class="moon_icon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+            <svg class="sun_icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+    </header>
+
+    <main class="project_wrapper">
+        <div class="project_media">
+            <div class="media_stage">
+                <div class="media_item active" data-type="screenshot">
+                    <img src="../src/projects/how_i_build/build_plan.png" alt="The build plan from the Marketplace Ops README: each step marked Me or Claude, a check question after every step, and a checkpoint that reconciles the numbers before the next day starts">
+                </div>
+            </div>
+        </div>
+
+        <div class="project_content">
+            <h1>How I Build With AI</h1>
+
+            <div class="grouping">
+                <span class="group_title">The Short Version</span>
+                <p class="description">
+                    AI does the work. I prove it's right. I decide what gets built and the business rules it
+                    follows. Claude and Claude Code write much of the code. Nothing ships until it has passed my
+                    checks and I can explain it.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Context Files Are the Memory</span>
+                <p class="description">
+                    AI forgets everything between sessions, so I keep its memory in plain context files: the rules
+                    it must follow, the decisions already made, a log of what happened, and one README per project
+                    with a "Done looks like" section. Every session starts by reading them, so the AI works from
+                    the same facts I do. I keep these files in Obsidian, but any folder of text files works.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Every Build Starts With a Brief</span>
+                <p class="description">
+                    Before any code, the brief says the job the build has to do, why it matters, the stretch goals,
+                    and the rules: the time budget, free tools only, and what data is allowed. Then the work is
+                    split into a plan of small steps.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Small Pieces, Each With an Owner</span>
+                <p class="description">
+                    Every step in the plan is marked as mine or the AI's, and every step ends with a check
+                    question. Checkpoints reconcile the numbers before the next step starts. On Marketplace Ops,
+                    the database totals had to match the raw data, and the report measures had to match SQL
+                    spot-checks, before any page was built.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">I Own the Business Logic</span>
+                <p class="description">
+                    The rules, the edge cases and the judgment calls are mine. On n8n builds, Claude connects to n8n
+                    through its MCP server, so it can build and edit workflows directly. I review each workflow
+                    before it runs.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">What I Check Before Anything Ships</span>
+                <ul class="feature_list">
+                    <li>Business rules and edge cases: does it do exactly what the process requires, including the exceptions?</li>
+                    <li>Field mappings and data types.</li>
+                    <li>Error handling: what happens when an API fails or returns nothing?</li>
+                    <li>Record counts reconciled to the source. "Success" is not proof.</li>
+                    <li>No hard-coded secrets or credentials.</li>
+                    <li>Tested on real past cases before it goes live.</li>
+                </ul>
+                <p class="description">
+                    A goal I hold my builds to: if it processes data, it should finish in under a minute. A report
+                    refresh I rebuilt went from 30 minutes to under 1 minute. That's the bar I aim for, not a
+                    promise every build meets yet.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Measuring the AI, Not Trusting It</span>
+                <ul class="feature_list">
+                    <li><strong>Lead Intake Triage:</strong> a labelled test set of 49 synthetic emails. Gemini got the category right 94% of the time, the guardrails caught 6 of 6 prompt injections, and 10 of 11 end-to-end scenarios took the expected route.</li>
+                    <li><strong>Marketplace Ops:</strong> Claude Code wrote the SQL checks, and I ran every number through them. They caught a calculation showing 12.4% late deliveries instead of 7.1%.</li>
+                </ul>
+                <div class="link_row">
+                    <a class="repo_link" href="lead_intake_triage.html">
+                        See Lead Intake Triage
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                    <a class="repo_link" href="marketplace_ops.html">
+                        See Marketplace Ops
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Checking I Understand It</span>
+                <p class="description">
+                    At the end of each session, I answer about five interview-style questions out loud about what
+                    was built. Nothing ships that I can't explain.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Limitation</span>
+                <p class="description">
+                    My builds don't have automated tests or CI yet. I run the checks myself; no pipeline runs them for me.
+                </p>
+            </div>
+
+            <div class="grouping">
+                <span class="group_title">Tools</span>
+                <ul class="tech_list">
+                    <li>Claude</li>
+                    <li>Claude Code</li>
+                    <li>ChatGPT</li>
+                    <li>Codex</li>
+                    <li>n8n MCP server</li>
+                    <li>Context files (Markdown)</li>
+                    <li>Obsidian</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="../scripts/script.js" defer></script>
+</body>
+</html>

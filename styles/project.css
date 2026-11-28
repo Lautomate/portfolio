@@ -88,7 +88,7 @@
 /* ============================================
    Multi-item project media (gallery)
    Only present on pages with more than one media
-   item — single-item pages keep the plain
+   item. Single-item pages keep the plain
    .project_media > iframe/img markup above untouched.
    ============================================ */
 
@@ -253,6 +253,13 @@
     border-radius: 100px;
     background: transparent;
     transition: background 0.25s ease, color 0.25s ease;
+}
+
+.grouping .link_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
 }
 
 .grouping .repo_link:hover,
